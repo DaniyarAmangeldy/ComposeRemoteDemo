@@ -1,5 +1,6 @@
 package com.example.remotecomposedemo.ui.main
 
+import android.annotation.SuppressLint
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -26,6 +27,7 @@ import androidx.compose.remote.player.compose.RemoteDocumentPlayer
 import com.example.remotecomposedemo.data.DefaultDataRepository
 import com.example.remotecomposedemo.RemoteScreen
 
+@SuppressLint("RestrictedApi")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(
@@ -81,7 +83,6 @@ fun MainScreen(
                         },
                         onNamedAction = { actionName, actionValue, stateUpdater ->
                             val valueStr = actionValue?.toString() ?: ""
-                            android.util.Log.d("MainScreen", "onNamedAction called with: actionName=$actionName, actionValue=$valueStr")
                             when {
                                 actionName == "NAVIGATE" || actionName.startsWith("NAVIGATE:") -> {
                                     val targetUrl = if (actionName.startsWith("NAVIGATE:")) {

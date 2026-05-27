@@ -14,7 +14,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.remote.player.core.RemoteDocument
 import androidx.compose.remote.player.compose.RemoteDocumentPlayer
-import androidx.compose.remote.player.core.state.StateUpdater
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import com.example.remotecomposedemo.data.DataRepository
 import com.example.remotecomposedemo.data.DefaultDataRepository
@@ -109,8 +108,6 @@ fun RemoteScreenView(
                         },
                         onNamedAction = { actionName, actionValue, stateUpdater ->
                             val valueStr = actionValue?.toString() ?: ""
-                            android.util.Log.d("RemoteScreenView", "Action: $actionName, Value: $valueStr")
-                            
                             when {
                                 actionName == "BACK" -> {
                                     onBack()

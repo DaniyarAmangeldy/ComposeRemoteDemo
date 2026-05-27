@@ -1,0 +1,33 @@
+# Gradle files
+.gradle/
+**/build/
+**/.gradle/
+
+# IntelliJ IDEA / Android Studio files
+.idea/
+**/.idea/
+*.iml
+**/*.iml
+out/
+**/out/
+
+# Kotlin / Build caches
+.kotlin/
+**/.kotlin/
+
+# Local configuration
+local.properties
+**/local.properties
+
+# OS files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Android Specific
+captures/
+**/captures/
+.externalNativeBuild/
+**/.externalNativeBuild/
+.cxx/
+**/.cxx/

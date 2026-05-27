@@ -31,6 +31,8 @@ import androidx.compose.remote.creation.compose.state.rsp
 import androidx.compose.remote.creation.compose.text.RemoteFontFamily
 import androidx.compose.remote.creation.compose.text.RemoteTextStyle
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.remote.creation.compose.capture.LocalRemoteComposeCreationState
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.DefaultAlpha
 import androidx.compose.ui.layout.ContentScale
@@ -85,7 +87,11 @@ fun RemoteModifier.onClick(action: Action): RemoteModifier = this.clickable(acti
 
 @Composable
 fun rememberBitmapUrl(url: String, width: Int, height: Int): RemoteBitmap {
-    return androidx.compose.remote.creation.compose.state.rememberNamedRemoteBitmap(name = url, url = url)
+    val creationState = LocalRemoteComposeCreationState.current
+    return remember(url, width, height) {
+        val id = creationState.document.addBitmapUrl(url, width, height)
+        RemoteBitmapFromId(id)
+    }
 }
 
 // Composable dp/sp extensions mapped to RemoteDp and RemoteTextUnit

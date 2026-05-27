@@ -50,11 +50,11 @@ class PlaygroundDetailScreen(private val category: String, private val density: 
             val shieldIcon = rememberBitmapUrl("http://10.0.2.2:8080/static/shield.png", 48, 48)
             val addCardIcon = rememberBitmapUrl("http://10.0.2.2:8080/static/add_card.png", 128, 128)
             val afishaIcon = rememberBitmapUrl("http://10.0.2.2:8080/static/afisha.png", 128, 128)
-            val remoteLandscape = rememberBitmapUrl("https://picsum.photos/id/237/600/400", 600, 400)
-            val remoteAvatar = rememberBitmapUrl("https://picsum.photos/id/1025/200/200", 200, 200)
-            val remoteNature = rememberBitmapUrl("https://picsum.photos/id/10/600/400", 600, 400)
-            val remoteFood = rememberBitmapUrl("https://picsum.photos/id/1060/600/400", 600, 400)
-            val remoteTech = rememberBitmapUrl("https://picsum.photos/id/180/600/400", 600, 400)
+            val remoteLandscape = rememberBitmapUrl("http://10.0.2.2:8080/static/picsum_landscape.png", 600, 400)
+            val remoteAvatar = rememberBitmapUrl("http://10.0.2.2:8080/static/picsum_avatar.png", 200, 200)
+            val remoteNature = rememberBitmapUrl("http://10.0.2.2:8080/static/picsum_nature.png", 600, 400)
+            val remoteFood = rememberBitmapUrl("http://10.0.2.2:8080/static/picsum_food.png", 600, 400)
+            val remoteTech = rememberBitmapUrl("http://10.0.2.2:8080/static/picsum_tech.png", 600, 400)
 
             Column(Modifier.fillMaxSize().background(COLOR_BACKGROUND.rc).verticalScroll()) {
                 // 1. Header with back button

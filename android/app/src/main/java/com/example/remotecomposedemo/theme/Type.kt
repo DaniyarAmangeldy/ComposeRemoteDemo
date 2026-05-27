@@ -2,17 +2,9 @@ package com.example.remotecomposedemo.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.example.remotecomposedemo.R
-
-// Font families referencing custom variable TTF files
-val Manrope = FontFamily(Font(R.font.manrope))
-val Inter = FontFamily(Font(R.font.inter))
-val JetBrainsMono = FontFamily(Font(R.font.jetbrains_mono))
-val Geist = FontFamily(Font(R.font.geist))
 
 // Set of Material typography styles to start with
 val Typography =

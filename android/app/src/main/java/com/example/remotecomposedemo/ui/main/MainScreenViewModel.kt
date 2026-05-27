@@ -13,26 +13,19 @@ class MainScreenViewModel(private val dataRepository: DataRepository) : ViewMode
     val uiState: StateFlow<MainScreenUiState> = _uiState.asStateFlow()
 
     init {
-        android.util.Log.d("MainScreenViewModel", "ViewModel initialized!")
         loadDashboard()
     }
 
     fun loadDashboard() {
         viewModelScope.launch {
-            android.util.Log.d("MainScreenViewModel", "loadDashboard starting...")
             _uiState.value = MainScreenUiState.Loading
             dataRepository.getDashboardScreen()
-                .map { bytes -> 
-                    android.util.Log.d("MainScreenViewModel", "Mapping bytes to RemoteDocument...")
-                    RemoteDocument(bytes) 
-                }
+                .map { bytes -> RemoteDocument(bytes) }
                 .flowOn(kotlinx.coroutines.Dispatchers.IO)
                 .catch { throwable ->
-                    android.util.Log.e("MainScreenViewModel", "loadDashboard error caught", throwable)
                     _uiState.value = MainScreenUiState.Error(throwable)
                 }
                 .collect { document ->
-                    android.util.Log.d("MainScreenViewModel", "loadDashboard success: document width=${document.width}, height=${document.height}")
                     _uiState.value = MainScreenUiState.Success(document)
                 }
         }
@@ -45,7 +38,6 @@ class MainScreenViewModel(private val dataRepository: DataRepository) : ViewMode
                 .map { bytes -> RemoteDocument(bytes) }
                 .flowOn(kotlinx.coroutines.Dispatchers.IO)
                 .catch { throwable ->
-                    android.util.Log.e("MainScreenViewModel", "refreshDashboard error", throwable)
                     _uiState.value = MainScreenUiState.Error(throwable)
                     onComplete()
                 }
