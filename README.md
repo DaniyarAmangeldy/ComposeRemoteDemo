@@ -4,6 +4,8 @@ This project demonstrates a modern **Server-Driven UI (SDUI)** architecture usin
 
 Both the client and the backend use the familiar Jetpack Compose Composable programming style.
 
+🔗 **Презентация проекта:** [https://remote-compose-138845097556.asia-southeast1.run.app](https://remote-compose-138845097556.asia-southeast1.run.app)
+
 ---
 
 ## Screenshots
